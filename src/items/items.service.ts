@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { ItemEntity } from './item.entity';
+import { ItemsEntity } from './item.entity';
 import type { Item } from './interfaces/item.interface';
 import { CreateItemDto } from './dto/create-item-dto';
 
 @Injectable()
 export class ItemsService {
   constructor(
-    @InjectRepository(ItemEntity)
+    @InjectRepository(ItemsEntity)
     private itemsRepository: Repository<Item>,
   ) {}
 

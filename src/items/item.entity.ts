@@ -1,13 +1,7 @@
-import {
-  Entity,
-  Column,
-  PrimaryGeneratedColumn,
-  CreateDateColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity()
-export class ItemEntity {
+@Entity('items')
+export class ItemsEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -23,13 +17,13 @@ export class ItemEntity {
   @Column({ default: true })
   isActive: boolean;
 
-  @CreateDateColumn({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  @Column({ type: 'datetime', default: () => 'now()' })
   createdAt: Date;
 
-  @UpdateDateColumn({
-    type: 'timestamp',
-    default: () => 'CURRENT_TIMESTAMP',
-    onUpdate: 'CURRENT_TIMESTAMP',
+  @Column({
+    type: 'datetime',
+    default: () => 'now()',
+    onUpdate: 'now()',
   })
   updatedAt: Date;
 }
