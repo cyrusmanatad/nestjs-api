@@ -3,10 +3,11 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import { ItemsEntity } from './items/item.entity';
 import { ItemsModule } from './items/items.module';
 import { UserModule } from './user/user.module';
-import { UsersEntity } from './user/entities/user.entity';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { UsersEntity } from './users/entities/users.entity';
 
 @Module({
   imports: [
@@ -17,11 +18,13 @@ import { UsersEntity } from './user/entities/user.entity';
       username: 'root',
       password: '',
       database: 'fyb-nestjs',
-      entities: [ItemsEntity, UsersEntity],
+      entities: [UsersEntity],
       synchronize: true,
     }),
     ItemsModule,
     UserModule,
+    AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
